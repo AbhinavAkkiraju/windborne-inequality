@@ -148,15 +148,17 @@ def main():
     if not balloon_data.empty:
         max_hours = int(balloon_data['hours_ago'].max())
         min_hours = int(balloon_data['hours_ago'].min())
+        # Default to 0-1 hours for cleaner initial visualization
+        default_max = min(1, max_hours)
         hours_range = st.sidebar.slider(
             "Hours ago (balloon data)",
             min_value=min_hours,
             max_value=max_hours,
-            value=(min_hours, max_hours),
+            value=(min_hours, default_max),
             help="Filter balloon observations by how many hours ago they were recorded"
         )
     else:
-        hours_range = (0, 23)
+        hours_range = (0, 1)
     
     # View settings
     st.sidebar.subheader("View Settings")
